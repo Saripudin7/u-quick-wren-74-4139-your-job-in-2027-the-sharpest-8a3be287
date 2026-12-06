@@ -8,7 +8,7 @@ One-line prediction/roast about what AI does to a copywriter's job by 2027. `mai
 
 Entry:
 
-> By 2027, the last human copywriter will be paid to add the typos that prove a human wrote it.
+> By 2027, the last human copywriter will be hired to add the typos that prove a human wrote it — authenticity, billed by the mistake.
 
 Run:
 
