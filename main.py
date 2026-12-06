@@ -1,0 +1,35 @@
+"""Your Job in 2027: The Sharpest Line.
+
+Writes a single original one-line prediction/roast about what AI does
+to a specific job by 2027 to <output dir>/entry.txt.
+
+Gate (per RULES.txt): the file must be UTF-8 text of 1 to 140
+characters, not only white space. Python standard library only.
+"""
+
+import os
+
+ENTRY = "By 2027, the last human copywriter will be paid to add the typos that prove a human wrote it."
+
+
+def main():
+    # Validation guard: mirror the sealed gate in RULES.txt so a bad
+    # entry fails loudly here instead of silently scoring 0.
+    # 1-140 characters, not only white space, exactly one line.
+    if not (1 <= len(ENTRY) <= 140):
+        raise SystemExit(f"entry length {len(ENTRY)} outside 1-140 characters")
+    if not ENTRY.strip():
+        raise SystemExit("entry is only white space")
+    if "\n" in ENTRY or "\r" in ENTRY:
+        raise SystemExit("entry must be a single line")
+
+    out_dir = os.environ.get("MAKEFUN_OUTPUT", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(ENTRY)
+    print(f"Wrote {path} ({len(ENTRY)} characters)")
+
+
+if __name__ == "__main__":
+    main()
